@@ -1,20 +1,29 @@
-def calculator():
-    no_1 = int(input("enter your first number"))
-    operation = int(input("enter  arithmetic operation  like +,-,*,/"))
-    no_2 = int(input("enter your  second number"))
+"""A simple calculator module."""
 
-    if operation =='+':
-        print(f"the sum of {no_1} + {no_2} are {no_1 + no_2}")
-    elif  operation =='-':
-        print(f"the diff of {no_1}  - {no_2} are {no_1 - no_2}")
-    elif operation =='*':
-        print(f"the product of {no_1} * {no_2} are {no_1 * no_2}")
-    elif  operation =='/':
-        if no_2 == 0:
-            print("it gives infinity as it is not divided by zero")
+
+def calculator() -> None:
+    """Perform basic arithmetic operations (+, -, *, /) between two numbers."""
+    try:
+        no_1: float = float(input("Enter your first number: "))
+        operation: str = input("Enter arithmetic operation (+, -, *, /): ").strip()
+        no_2: float = float(input("Enter your second number: "))
+
+        if operation == "+":
+            print(f"The sum of {no_1} + {no_2} is {no_1 + no_2}")
+        elif operation == "-":
+            print(f"The difference of {no_1} - {no_2} is {no_1 - no_2}")
+        elif operation == "*":
+            print(f"The product of {no_1} * {no_2} is {no_1 * no_2}")
+        elif operation == "/":
+            if no_2 == 0:
+                print("Division by zero is undefined.")
+            else:
+                print(f"The quotient of {no_1} / {no_2} is {no_1 / no_2}")
         else:
-            print(f"the sum of {no_1}  / {no_2} are {no_1 / no_2}")
-    else:
-        print("invalid output")
+            print("Invalid operation. Please use +, -, * or /.")
+    except ValueError:
+        print("Invalid input. Please enter numeric values only.")
 
-calculator()
+
+if __name__ == "__main__":
+    calculator()
